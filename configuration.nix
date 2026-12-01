@@ -1,8 +1,4 @@
-# Edit this configuration file to define what should be installed on
-# your system.  Help is available in the configuration.nix(5) man page
-# and in the NixOS manual (accessible by running ‘nixos-help’).
-
-{ config, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
 {
   imports =
@@ -13,6 +9,31 @@
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
+  
+  # Use Docker for NixOS-managed OCI containers and Compose stacks.
+  virtualisation = {
+    docker = {
+      enable = true;
+      logDriver = "local";
+      daemon.settings."log-opts" = {
+        "max-size" = "10m";
+        "max-file" = "3";
+      };
+    };
+
+  };
+
+  # The nix-core Beszel module uses Podman's "newer" pull mode, which Docker
+  # does not support. "always" is Docker's equivalent for checking the tag.
+  virtualisation.oci-containers.containers.beszel-agent.pull =
+    lib.mkForce "always";
+
+  # Compressed in-memory swap avoids writing swapped secrets to the unencrypted
+  # root filesystem. The limit is 50% of physical memory.
+  zramSwap = {
+    enable = true;
+    memoryPercent = 50;
+  };
   
   # Networking
   networking = {
