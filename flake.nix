@@ -2,7 +2,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     nix-core = {
-      url = "github:chusovich/nix-core/v2026.11.0";
+      url = "github:chusovich/nix-core/v2026.12.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -13,6 +13,7 @@
 
       modules = [
         nix-core.nixosModules.default
+        nix-core.nixosModules.ai
         ./configuration.nix
         ./containers/home-assistant.nix
         ./containers/matter.nix

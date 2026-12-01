@@ -7,16 +7,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1795541096,
-        "narHash": "sha256-trtsEkAunPysPFkJKL3khoLwMShT9OoP7bkcuwGRA1Y=",
+        "lastModified": 1796147372,
+        "narHash": "sha256-riGxo08op8JNgaK1rGp1023HTsFiCIS69Wps/hYrBQc=",
         "owner": "chusovich",
         "repo": "nix-core",
-        "rev": "b8294a0d54c5798f157969e400c5acfc22a7d370",
+        "rev": "69e3dcabba277e5a7a8ef0d079a80bd746fc494a",
         "type": "github"
       },
       "original": {
         "owner": "chusovich",
-        "ref": "v2026.11.0",
+        "ref": "v2026.12.0",
         "repo": "nix-core",
         "type": "github"
       }
