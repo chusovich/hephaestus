@@ -7,6 +7,7 @@
       autoStart = true;
       volumes = [ "/var/lib/matterjs-server:/data" ];
       environment = {
+        BLE_PROXY = "true";
         LISTEN_ADDRESS = "192.168.10.167";
         PRIMARY_INTERFACE = "enp1s0";
       };
