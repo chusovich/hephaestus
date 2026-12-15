@@ -2,7 +2,7 @@
 
 {
   virtualisation.oci-containers.containers.homeassistant = {
-    image = "ghcr.io/home-assistant/home-assistant:2026.11.2";
+    image = "ghcr.io/home-assistant/home-assistant:2026.12.2";
     autoStart = true;
     volumes = [
       "/var/lib/home-assistant:/config"
